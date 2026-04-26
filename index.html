@@ -29,11 +29,22 @@
         .menu-section {
             flex: 2;
             padding: 2rem;
+            /* Tambahan agar saat di-scroll, cart tetap bisa menyesuaikan jika dibuat sticky nanti */
+            height: 100vh;
+            overflow-y: auto; 
         }
 
         .menu-section h1 {
             margin-bottom: 2rem;
             color: var(--primary-color);
+            text-align: center;
+        }
+
+        .menu-category {
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ddd;
+            color: #555;
         }
 
         .menu-grid {
@@ -59,11 +70,10 @@
             box-shadow: 0 6px 12px rgba(0,0,0,0.1);
         }
 
-        /* Styling Baru untuk Gambar Menu */
         .menu-image {
             width: 100%;
             height: 160px;
-            object-fit: cover; /* Agar gambar tidak gepeng */
+            object-fit: cover;
             border-radius: 8px;
             margin-bottom: 1rem;
         }
@@ -104,7 +114,10 @@
             border-left: 2px solid #eee;
             display: flex;
             flex-direction: column;
-            min-width: 300px;
+            min-width: 320px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
         }
 
         .cart-section h2 {
@@ -116,6 +129,7 @@
         #cart-items {
             flex-grow: 1;
             overflow-y: auto;
+            padding-right: 10px;
         }
 
         .cart-item {
@@ -141,9 +155,15 @@
             body {
                 flex-direction: column;
             }
+            .menu-section {
+                height: auto;
+                overflow-y: visible;
+            }
             .cart-section {
                 border-left: none;
                 border-top: 2px solid #eee;
+                height: auto;
+                position: relative;
             }
         }
     </style>
@@ -152,41 +172,132 @@
 
     <div class="menu-section">
         <h1>Daftar Menu</h1>
+        
+        <h2 class="menu-category">Makanan</h2>
         <div class="menu-grid">
             <div class="menu-card">
                 <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" alt="Nasi Goreng" class="menu-image">
-                <div>
-                    <h3>Nasi Goreng Spesial</h3>
-                    <div class="price">Rp 25.000</div>
-                </div>
+                <div><h3>Nasi Goreng Spesial</h3><div class="price">Rp 25.000</div></div>
                 <button onclick="addToCart(1, 'Nasi Goreng Spesial', 25000)">Tambah ke Cart</button>
             </div>
-            
             <div class="menu-card">
                 <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80" alt="Mie Ayam" class="menu-image">
-                <div>
-                    <h3>Mie Ayam Pangsit</h3>
-                    <div class="price">Rp 18.000</div>
-                </div>
+                <div><h3>Mie Ayam Pangsit</h3><div class="price">Rp 18.000</div></div>
                 <button onclick="addToCart(2, 'Mie Ayam Pangsit', 18000)">Tambah ke Cart</button>
             </div>
-            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8dd?auto=format&fit=crop&w=400&q=80" alt="Ayam Bakar" class="menu-image">
+                <div><h3>Ayam Bakar Madu</h3><div class="price">Rp 30.000</div></div>
+                <button onclick="addToCart(3, 'Ayam Bakar Madu', 30000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80" alt="Sate Ayam" class="menu-image">
+                <div><h3>Sate Ayam Madura</h3><div class="price">Rp 20.000</div></div>
+                <button onclick="addToCart(4, 'Sate Ayam Madura', 20000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Rendang" class="menu-image">
+                <div><h3>Rendang Sapi</h3><div class="price">Rp 35.000</div></div>
+                <button onclick="addToCart(5, 'Rendang Sapi', 35000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" alt="Gado Gado" class="menu-image">
+                <div><h3>Gado-Gado Spesial</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(6, 'Gado-Gado Spesial', 15000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80" alt="Bakso" class="menu-image">
+                <div><h3>Bakso Urat Besar</h3><div class="price">Rp 18.000</div></div>
+                <button onclick="addToCart(7, 'Bakso Urat Besar', 18000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8dd?auto=format&fit=crop&w=400&q=80" alt="Soto" class="menu-image">
+                <div><h3>Soto Ayam Lamongan</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(8, 'Soto Ayam Lamongan', 15000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80" alt="Pempek" class="menu-image">
+                <div><h3>Pempek Kapal Selam</h3><div class="price">Rp 20.000</div></div>
+                <button onclick="addToCart(9, 'Pempek Kapal Selam', 20000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" alt="Nasi Padang" class="menu-image">
+                <div><h3>Nasi Padang Komplit</h3><div class="price">Rp 25.000</div></div>
+                <button onclick="addToCart(10, 'Nasi Padang Komplit', 25000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" alt="Ayam Geprek" class="menu-image">
+                <div><h3>Ayam Geprek Level 5</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(11, 'Ayam Geprek Level 5', 15000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8dd?auto=format&fit=crop&w=400&q=80" alt="Ikan Bakar" class="menu-image">
+                <div><h3>Ikan Bakar Nila</h3><div class="price">Rp 35.000</div></div>
+                <button onclick="addToCart(12, 'Ikan Bakar Nila', 35000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80" alt="Martabak" class="menu-image">
+                <div><h3>Martabak Telur</h3><div class="price">Rp 25.000</div></div>
+                <button onclick="addToCart(13, 'Martabak Telur', 25000)">Tambah ke Cart</button>
+            </div>
+        </div>
+
+        <h2 class="menu-category">Minuman</h2>
+        <div class="menu-grid">
             <div class="menu-card">
                 <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80" alt="Es Teh" class="menu-image">
-                <div>
-                    <h3>Es Teh Manis</h3>
-                    <div class="price">Rp 5.000</div>
-                </div>
-                <button onclick="addToCart(3, 'Es Teh Manis', 5000)">Tambah ke Cart</button>
+                <div><h3>Es Teh Manis</h3><div class="price">Rp 5.000</div></div>
+                <button onclick="addToCart(14, 'Es Teh Manis', 5000)">Tambah ke Cart</button>
             </div>
-            
-             <div class="menu-card">
-                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8dd?auto=format&fit=crop&w=400&q=80" alt="Ayam Bakar" class="menu-image">
-                <div>
-                    <h3>Ayam Bakar Madu</h3>
-                    <div class="price">Rp 30.000</div>
-                </div>
-                <button onclick="addToCart(4, 'Ayam Bakar Madu', 30000)">Tambah ke Cart</button>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80" alt="Es Jeruk" class="menu-image">
+                <div><h3>Es Jeruk Segar</h3><div class="price">Rp 6.000</div></div>
+                <button onclick="addToCart(15, 'Es Jeruk Segar', 6000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Kopi Susu" class="menu-image">
+                <div><h3>Kopi Susu Gula Aren</h3><div class="price">Rp 18.000</div></div>
+                <button onclick="addToCart(16, 'Kopi Susu Gula Aren', 18000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80" alt="Jus Alpukat" class="menu-image">
+                <div><h3>Jus Alpukat</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(17, 'Jus Alpukat', 15000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80" alt="Es Campur" class="menu-image">
+                <div><h3>Es Campur Spesial</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(18, 'Es Campur Spesial', 15000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Teh Tarik" class="menu-image">
+                <div><h3>Teh Tarik</h3><div class="price">Rp 10.000</div></div>
+                <button onclick="addToCart(19, 'Teh Tarik', 10000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80" alt="Matcha" class="menu-image">
+                <div><h3>Ice Matcha Latte</h3><div class="price">Rp 20.000</div></div>
+                <button onclick="addToCart(20, 'Ice Matcha Latte', 20000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80" alt="Es Cendol" class="menu-image">
+                <div><h3>Es Cendol Dawet</h3><div class="price">Rp 10.000</div></div>
+                <button onclick="addToCart(21, 'Es Cendol Dawet', 10000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Air Mineral" class="menu-image">
+                <div><h3>Air Mineral Dingin</h3><div class="price">Rp 4.000</div></div>
+                <button onclick="addToCart(22, 'Air Mineral Dingin', 4000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80" alt="Jus Mangga" class="menu-image">
+                <div><h3>Jus Mangga Manis</h3><div class="price">Rp 12.000</div></div>
+                <button onclick="addToCart(23, 'Jus Mangga Manis', 12000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=80" alt="Es Kelapa" class="menu-image">
+                <div><h3>Es Kelapa Muda</h3><div class="price">Rp 10.000</div></div>
+                <button onclick="addToCart(24, 'Es Kelapa Muda', 10000)">Tambah ke Cart</button>
             </div>
         </div>
     </div>
@@ -201,7 +312,7 @@
             <span>Total:</span>
             <span id="total-price">Rp 0</span>
         </div>
-        <button style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;">Checkout</button>
+        <button style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem; border-radius: 8px;">Checkout</button>
     </div>
 
     <script>
@@ -244,13 +355,13 @@
 
                 const cartItemHTML = `
                     <div class="cart-item">
-                        <div>
-                            <strong>${item.name}</strong> <br>
-                            <small>Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</small>
+                        <div style="flex-grow: 1; padding-right: 10px;">
+                            <strong style="display: block; margin-bottom: 4px;">${item.name}</strong>
+                            <small style="color: #666;">Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</small>
                         </div>
-                        <div>
-                            <strong>Rp ${itemTotal.toLocaleString('id-ID')}</strong>
-                            <button onclick="removeFromCart(${item.id})" style="padding: 0.2rem 0.5rem; margin-left: 10px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">X</button>
+                        <div style="text-align: right; min-width: 90px;">
+                            <strong style="display: block; margin-bottom: 4px; color: var(--primary-color);">Rp ${itemTotal.toLocaleString('id-ID')}</strong>
+                            <button onclick="removeFromCart(${item.id})" style="padding: 0.2rem 0.5rem; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; width: auto; font-size: 0.8rem;">Hapus</button>
                         </div>
                     </div>
                 `;
