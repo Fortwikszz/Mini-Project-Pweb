@@ -61,49 +61,11 @@
             text-align: center;
         }
 
-        /* Filter Section */
-        .filter-section {
-            display: flex;
-            gap: 0.8rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background-color: white;
-            color: #555;
-            border: 2px solid #ddd;
-            padding: 0.6rem 1.2rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .filter-btn:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .filter-btn.active {
-            background-color: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
         .menu-category {
             margin: 2rem 0 1rem 0;
             padding-bottom: 0.5rem;
             border-bottom: 2px solid #ddd;
             color: #555;
-        }
-
-        .menu-category.hidden {
-            display: none;
-        }
-
-        .menu-grid.hidden {
-            display: none;
         }
 
         .menu-grid {
@@ -349,14 +311,8 @@
         <div class="menu-section">
             <h1>Daftar Menu</h1>
         
-            <div class="filter-section">
-                <button class="filter-btn active" onclick="filterMenu('all')">Semua</button>
-                <button class="filter-btn" onclick="filterMenu('makanan')">Makanan</button>
-                <button class="filter-btn" onclick="filterMenu('minuman')">Minuman</button>
-            </div>
-
-            <h2 class="menu-category" data-category="makanan">Makanan</h2>
-            <div class="menu-grid" data-category="makanan">
+            <h2 class="menu-category">Makanan</h2>
+            <div class="menu-grid">
             <div class="menu-card">
                 <img src="image/nasi goreng.jpg" alt="Nasi Goreng" class="menu-image">
                 <div><h3>Nasi goreng</h3><div class="price">Rp 15.000</div></div>
@@ -508,25 +464,6 @@
     <script>
         let cart = [];
         let currentProduct = { id: null, name: '', price: 0 };
-
-        function filterMenu(category) {
-            // Update active button
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-
-            // Hide/show categories and grids
-            const categories = document.querySelectorAll('[data-category]');
-            categories.forEach(element => {
-                if (category === 'all') {
-                    element.classList.remove('hidden');
-                } else if (element.getAttribute('data-category') === category) {
-                    element.classList.remove('hidden');
-                } else {
-                    element.classList.add('hidden');
-                }
-            });
-        }
 
         function addToCart(id, name, price) {
             currentProduct = { id, name, price };
