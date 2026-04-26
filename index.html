@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering - Menu & Cart</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Bagian Kiri: Menu Makanan */
+        .menu-section {
+            flex: 2;
+            padding: 2rem;
+        }
+
+        .menu-section h1 {
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #ff5252;
+        }
+
+        /* Bagian Kanan: Cart System */
+        .cart-section {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-left: 2px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-section h2 {
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.5rem;
+        }
+
+        #cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .cart-total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Responsive design untuk layar kecil */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .cart-section {
+                border-left: none;
+                border-top: 2px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-section">
+        <h1>Daftar Menu</h1>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>Nasi Goreng Spesial</h3>
+                <div class="price">Rp 25.000</div>
+                <button onclick="addToCart(1, 'Nasi Goreng Spesial', 25000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <h3>Mie Ayam Pangsit</h3>
+                <div class="price">Rp 18.000</div>
+                <button onclick="addToCart(2, 'Mie Ayam Pangsit', 18000)">Tambah ke Cart</button>
+            </div>
+            <div class="menu-card">
+                <h3>Es Teh Manis</h3>
+                <div class="price">Rp 5.000</div>
+                <button onclick="addToCart(3, 'Es Teh Manis', 5000)">Tambah ke Cart</button>
+            </div>
+             <div class="menu-card">
+                <h3>Ayam Bakar Madu</h3>
+                <div class="price">Rp 30.000</div>
+                <button onclick="addToCart(4, 'Ayam Bakar Madu', 30000)">Tambah ke Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-section">
+        <h2>Keranjang Pesanan</h2>
+        <div id="cart-items">
+            <p style="color: #888; text-align: center; margin-top: 2rem;">Keranjang masih kosong</p>
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="total-price">Rp 0</span>
+        </div>
+        <button style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;">Checkout</button>
+    </div>
+
+    <script>
+        // Array untuk menyimpan data pesanan
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            // Cek apakah item sudah ada di keranjang
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalPriceElement = document.getElementById('total-price');
+            
+            // Bersihkan tampilan keranjang sebelum di-render ulang
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: #888; text-align: center; margin-top: 2rem;">Keranjang masih kosong</p>';
+                totalPriceElement.innerText = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+
+            // Render setiap item di dalam array cart
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItemHTML = `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong> <br>
+                            <small>Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</small>
+                        </div>
+                        <div>
+                            <strong>Rp ${itemTotal.toLocaleString('id-ID')}</strong>
+                            <button onclick="removeFromCart(${item.id})" style="padding: 0.2rem 0.5rem; margin-left: 10px; background: #dc3545;">X</button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.innerHTML += cartItemHTML;
+            });
+
+            // Update total harga dengan format Rupiah
+            totalPriceElement.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+    </script>
+</body>
+</html>
