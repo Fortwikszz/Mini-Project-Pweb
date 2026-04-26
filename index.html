@@ -22,7 +22,29 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             display: flex;
+            flex-direction: column;
             min-height: 100vh;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        /* Content Container */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
         }
 
         /* Bagian Kiri: Menu Makanan */
@@ -260,6 +282,9 @@
         }
 
         @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
             body {
                 flex-direction: column;
             }
@@ -278,8 +303,13 @@
 </head>
 <body>
 
-    <div class="menu-section">
-        <h1>Daftar Menu</h1>
+    <div class="header-section">
+        <h1>Nama Toko</h1>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="menu-section">
+            <h1>Daftar Menu</h1>
         
         <h2 class="menu-category">Makanan</h2>
         <div class="menu-grid">
@@ -406,6 +436,7 @@
             <span id="total-price">Rp 0</span>
         </div>
         <button style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem; border-radius: 8px;">Checkout</button>
+    </div>
     </div>
 
     <!-- Modal Quantity Dialog -->
