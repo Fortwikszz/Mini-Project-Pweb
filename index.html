@@ -1,9 +1,89 @@
-<html>
-    <head>
-        <title>Ordering Food</title>
-    </head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering</title>
+    <link rel="stylesheet" href="style/style_index.css">
+    <script src="script/script_index.js"></script>
+</head>
+<body>
 
-    <body>
-        <a href="checkout.html">checkout</a>
-    </body>
+    <div class="header-section">
+        <h1>dxktbd tutor Food</h1>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="menu-section">
+            <h1>Daftar Menu</h1>
+        
+            <h2 class="menu-category" data-category="makanan">Makanan</h2>
+            <div class="menu-grid">
+            <div class="menu-card">
+                <img src="image/nasi goreng.jpg" alt="Nasi Goreng" class="menu-image">
+                <div><h3>Nasi goreng</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(1, 'Nasi goreng', 15000)">Tambah</button>
+            </div>
+            <div class="menu-card">
+                <img src="image/mie goreng.jpg" alt="Mie Goreng" class="menu-image">
+                <div><h3>Mie goreng</h3><div class="price">Rp 15.000</div></div>
+                <button onclick="addToCart(2, 'Mie goreng', 15000)">Tambah</button>
+            </div>
+            <div class="menu-card">
+                <img src="image/ayam geprek.jpg" alt="Ayam Geprek" class="menu-image">
+                <div><h3>Ayam geprek</h3><div class="price">Rp 18.000</div></div>
+                <button onclick="addToCart(3, 'Ayam geprek', 18000)">Tambah</button>
+            </div>
+        </div>
+
+        <h2 class="menu-category" data-category="minuman">Minuman</h2>
+        <div class="menu-grid" data-category="minuman">
+            <div class="menu-card">
+                <img src="image/es teh manis.jpg" alt="Es Teh Manis" class="menu-image">
+                <div><h3>Es teh manis</h3><div class="price">Rp 5.000</div></div>
+                <button onclick="addToCart(13, 'Es teh manis', 5000)">Tambah</button>
+            </div>
+            <div class="menu-card">
+                <img src="image/es jeruk.jpg" alt="Es Jeruk" class="menu-image">
+                <div><h3>Es jeruk</h3><div class="price">Rp 6.000</div></div>
+                <button onclick="addToCart(14, 'Es jeruk', 6000)">Tambah</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-section">
+        <h2>Keranjang Pesanan</h2>
+        <div id="cart-items">
+            <p style="color: #888; text-align: center; margin-top: 2rem;">Keranjang masih kosong</p>
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="total-price">Rp 0</span>
+        </div>
+        <a style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem;;" href="checkout.html">Checkout</a>
+    </div>
+    </div>
+
+    <div class="modal-overlay" id="quantityModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modalProductName">Nama Produk</h3>
+                <p id="modalProductPrice">Rp 0</p>
+            </div>
+            <div class="modal-body">
+                <label style="display: block; margin-bottom: 1rem; font-weight: 500;">Jumlah yang ingin ditambahkan:</label>
+                <div class="quantity-control">
+                    <button onclick="decrementQuantity()">-</button>
+                    <input type="number" id="quantityInput" value="1" min="1" max="100">
+                    <button onclick="incrementQuantity()">+</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeQuantityModal()">Batal</button>
+                <button class="btn-confirm" onclick="confirmAddToCart()">Tambahkan</button>
+            </div>
+        </div>
+    </div>
+</body>
 </html>

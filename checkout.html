@@ -1,36 +1,36 @@
 <html>
     <head>
         <title>Checkout</title>
-        <script src="script/skrip.js"></script>
-        <link rel="stylesheet" href="style/style.css">
+        <script src="script/script_checkout.js" defer></script>
+        <link rel="stylesheet" href="style/style_checkout.css">
     </head>
 
     <body>
         <h1>Checkout</h1>
 
         <table>
-            <tr>
+            <tr class = "table-header">
                 <th>Makanan</th>
                 <th></th>
                 <th>Jumlah</th>
                 <th></th>
                 <th>Harga/porsi</th>
             </tr>
+            <tbody id="checkout-items"></tbody>
+        </table>
 
-            <tr>
-                <td id="ng">Nasi Goreng</td>
-                <td><img src="nasi_goreng.jpg" alt="ini gambar nasgor" width="100"></td>
-                <td id="ng_qty">2</td>
-                <td><button id="ng_rmfood">-</button><button id="ng_addfood">+</button></td>
-                <td id="ng_price">Rp 14000</td>
-            </tr>
-            </table>
+        <p style="padding: 0.1rem;"></p>
 
-            <p></p>
-            <p id="total">Total: Rp 28000</p>
+        <form class="coupon-form">
+            <label for="coupon">Kode Kupon:</label>
+            <input type="text" id="coupon" name="coupon">
+        </form>
 
-            <a href="index.html">Kembali</a>
+        <p id="total" class="total-box">Total: Rp 0</p>
+        <p></p>
 
-            <a href="">Order</a>
+        <a href="index.html">Kembali</a>
+
+        <a href="">Order</a>
     </body>
 </html>

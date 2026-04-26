@@ -9,9 +9,9 @@ th, td {
     font-weight: bold;
 }
 
-tr:nth-child(even) {
+tr:nth-child(odd) {
     background-color: #f44336;
-    color: #e0ee18;
+    color: white;
     text-shadow: 
     -1px -1px 0 #000,  
      1px -1px 0 #000,
@@ -19,9 +19,9 @@ tr:nth-child(even) {
      1px  1px 0 #000;
 }
 
-tr:nth-child(odd):not(:first-child) {
+tr:nth-child(even){
     background-color: #e0ee18;
-    color: #f44336;
+    color: white;
     text-shadow: 
     -1px -1px 0 #000,  
      1px -1px 0 #000,
@@ -32,6 +32,11 @@ tr:nth-child(odd):not(:first-child) {
 table {
     border-collapse: collapse;
     width: 100%;
+}
+
+tr.table-header {
+    background-color: white;
+    color: white;
 }
 
 a:link, a:visited {
@@ -45,4 +50,32 @@ a:link, a:visited {
 
 a:hover, a:active {
   background-color: red;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #f44336;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: white;
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid black;
+}
+
+.coupon-form label {
+    font-weight: 700;
+    color: #f44336;
+    white-space: nowrap;
+}
+
+.total-box {
+    margin-top: 1rem;
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    border: solid #f44336;
+    border-radius: 12px;
+    color: #f44336;
+    font-size: 1.35rem;
+    font-weight: 800;
 }
