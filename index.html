@@ -442,16 +442,54 @@
 
     <script>
         let cart = [];
+        let currentProduct = { id: null, name: '', price: 0 };
 
         function addToCart(id, name, price) {
+            currentProduct = { id, name, price };
+            
+            // Update modal dengan info produk
+            document.getElementById('modalProductName').textContent = name;
+            document.getElementById('modalProductPrice').textContent = `Rp ${price.toLocaleString('id-ID')}`;
+            document.getElementById('quantityInput').value = 1;
+            
+            // Buka modal
+            openQuantityModal();
+        }
+
+        function openQuantityModal() {
+            const modal = document.getElementById('quantityModal');
+            modal.classList.add('active');
+            document.getElementById('quantityInput').focus();
+        }
+
+        function closeQuantityModal() {
+            const modal = document.getElementById('quantityModal');
+            modal.classList.remove('active');
+        }
+
+        function incrementQuantity() {
+            const input = document.getElementById('quantityInput');
+            input.value = Math.min(100, parseInt(input.value) + 1);
+        }
+
+        function decrementQuantity() {
+            const input = document.getElementById('quantityInput');
+            input.value = Math.max(1, parseInt(input.value) - 1);
+        }
+
+        function confirmAddToCart() {
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            const { id, name, price } = currentProduct;
+            
             const existingItem = cart.find(item => item.id === id);
             
             if (existingItem) {
-                existingItem.quantity += 1;
+                existingItem.quantity += quantity;
             } else {
-                cart.push({ id, name, price, quantity: 1 });
+                cart.push({ id, name, price, quantity });
             }
             
+            closeQuantityModal();
             updateCartUI();
         }
 
@@ -495,6 +533,22 @@
 
             totalPriceElement.innerText = `Rp ${total.toLocaleString('id-ID')}`;
         }
+
+        // Close modal ketika klik di luar modal
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('quantityModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeQuantityModal();
+                }
+            });
+
+            // Allow Enter key to confirm
+            document.getElementById('quantityInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    confirmAddToCart();
+                }
+            });
+        });
     </script>
 </body>
 </html>
