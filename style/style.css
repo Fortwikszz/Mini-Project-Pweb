@@ -1,0 +1,48 @@
+body {
+    font-family: 'Segoe UI';
+}
+
+th, td {
+    border-bottom: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f44336;
+    color: #e0ee18;
+    text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+}
+
+tr:nth-child(odd):not(:first-child) {
+    background-color: #e0ee18;
+    color: #f44336;
+    text-shadow: 
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+a:link, a:visited {
+  background-color: #f44336;
+  color: white;
+  padding: 14px 25px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+
+a:hover, a:active {
+  background-color: red;
+}
